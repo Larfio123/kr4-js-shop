@@ -1,0 +1,290 @@
+/* Телефон. Сетки без явных колонок по умолчанию идут в один столбец. */
+body {
+  overflow-wrap: anywhere;
+}
+
+.site-header__inner,
+.hours-panel__list li {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.menu-toggle {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--green);
+  border-radius: 2rem;
+  background: var(--surface);
+  color: var(--green-dark);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.site-nav {
+  flex-basis: 100%;
+}
+
+.menu-toggle[aria-expanded="false"]:not([hidden]) + .site-nav {
+  display: none;
+}
+
+.site-nav__list {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding-bottom: 0.75rem;
+}
+
+.site-nav__link {
+  width: 100%;
+}
+
+.section-heading,
+.site-footer__bottom {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.hero__badge,
+.quote-panel__mark {
+  display: none;
+}
+
+.hero__actions .button,
+.form-card__actions .button,
+.consult-dialog__actions .button {
+  width: 100%;
+}
+
+.catalog-aside__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.catalog-aside__links a {
+  min-height: 44px;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.catalog-aside__note {
+  display: none;
+}
+
+.product-detail__meta {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.consult-dialog {
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+
+.consult-dialog__body .eyebrow {
+  padding-right: 3rem;
+}
+
+/* На узком экране каждая строка сравнения становится карточкой параметра.
+   Заголовки колонок остаются в дереве доступности. */
+@media (max-width: 639px) {
+  .spec-table, .spec-table caption, .spec-table tbody, .spec-table tbody th {
+    display: block;
+  }
+
+  .spec-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .spec-table tbody tr {
+    display: block;
+    margin: 0 0.75rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  .spec-table tbody th {
+    background: var(--pale);
+    border: 0;
+  }
+
+  .spec-table td {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    text-align: right;
+  }
+
+  .spec-table td::before {
+    content: attr(data-model);
+    font-weight: 600;
+    text-align: left;
+  }
+}
+
+/* Два столбца, когда для каждого поля и карточки достаточно места. */
+@media (min-width: 640px) {
+  .container {
+    width: min(var(--page-width), calc(100% - 3rem));
+  }
+
+  .hero__actions .button,
+  .form-card__actions .button,
+  .consult-dialog__actions .button {
+    width: auto;
+  }
+
+  .catalog-grid,
+  .form-grid,
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section-heading,
+  .site-footer__bottom {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .section-heading .text-link {
+    flex-shrink: 0;
+  }
+
+  .site-footer__main {
+    grid-template-columns: 1.3fr 1fr 1fr;
+  }
+
+  .catalog-aside {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    column-gap: 1rem;
+  }
+
+  .catalog-aside__filters {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}
+
+/* Полная навигация и два столбца главного экрана. */
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .site-nav,
+  .menu-toggle[aria-expanded="false"]:not([hidden]) + .site-nav {
+    display: block;
+    flex-basis: auto;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    gap: clamp(1rem, 3vw, 2rem);
+    padding: 0;
+  }
+
+  .site-header__inner {
+    min-height: 76px;
+  }
+
+  .hero, .hours-panel {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .value-grid, .contact-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .quote-panel {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+@media (min-width: 900px) {
+  .product-detail {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+/* Боковая панель появляется, когда обе карточки помещаются рядом с ней. */
+@media (min-width: 960px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .catalog-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .catalog-aside,
+  .catalog-aside__note,
+  .hero__badge,
+  .quote-panel__mark {
+    display: block;
+  }
+
+  .catalog-aside__filters {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .catalog-aside__links {
+    display: block;
+  }
+
+  .form-layout {
+    grid-template-columns: 1.35fr 0.85fr;
+  }
+
+  .quote-panel {
+    grid-template-columns: auto 1fr auto;
+  }
+}
+
+@media (min-width: 1100px) {
+  .spec-section {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+
+/* На низком экране закрепление мешает добраться до конца панели. */
+@media (min-width: 768px) and (min-height: 540px) {
+  html {
+    scroll-padding-top: 6rem;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+}
+
+@media (min-width: 960px) and (min-height: 760px) {
+  .catalog-aside {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+  }
+}

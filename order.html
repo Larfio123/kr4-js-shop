@@ -2,10 +2,12 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Оставьте заявку на подбор предмета для дома из каталога ЛИНИЯ.">
     <title>Заявка на подбор - ЛИНИЯ</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="images/logo-ribbon.svg">
     <script src="js/main.js" defer></script>
   </head>
   <body>
@@ -19,24 +21,25 @@
             src="images/logo-ribbon.svg"
             alt=""
             width="36"
-            height="40"
-            aria-hidden="true">
+            height="40">
           <span class="site-header__wordmark">иния</span>
         </a>
-        <nav class="site-nav" aria-label="Основная навигация">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>
+          <span aria-hidden="true">☰</span> Меню
+        </button>
+        <nav class="site-nav" id="navigation" aria-label="Основная навигация">
           <ul class="site-nav__list">
             <li><a class="site-nav__link" href="index.html">Главная</a></li>
             <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-            <li><a class="site-nav__link" href="product.html">Luma</a></li>
+            <li><a class="site-nav__link" href="product.html">Лампа Luma</a></li>
             <li><a class="site-nav__link" href="order.html" aria-current="page">Заявка</a></li>
             <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
           </ul>
         </nav>
-        <a class="button button--small site-header__cta" href="contacts.html">Контакты</a>
       </div>
     </header>
 
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
 
       <section class="container page-intro" aria-labelledby="page-title">
         <nav class="breadcrumbs" aria-label="Хлебные крошки">
@@ -55,8 +58,7 @@
         <section class="form-card" aria-labelledby="form-title">
           <h2 id="form-title">Заявка на подбор</h2>
           <p class="form-card__intro">
-            Поля со звёздочкой обязательны. Мы используем контакты только для ответа на вашу
-            заявку.
+            Поля со звёздочкой обязательны. Для проверки используйте вымышленные данные.
           </p>
           <form class="order-form" id="order-form" data-demo-form="">
             <div class="form-grid">
@@ -90,11 +92,11 @@
                 <input
                   class="form-field__control"
                   id="customer-phone"
-                  name="phone"
+                  name="phone" aria-describedby="phone-hint"
                   type="tel"
                   autocomplete="tel"
                   placeholder="+7 (___) ___-__-__">
-                <span class="form-field__hint">Необязательно, если удобнее ответить по e-mail.</span>
+                <span class="form-field__hint" id="phone-hint">Необязательно, если удобнее ответить по e-mail.</span>
               </div>
               <div class="form-field">
                 <label class="form-field__label" for="customer-topic">
@@ -107,6 +109,8 @@
                   <option value="sora">Кресло Sora</option>
                   <option value="mori">Кружка Mori</option>
                   <option value="nook">Органайзер Nook</option>
+                  <option value="luma-graphite">Лампа Luma Graphite</option>
+                  <option value="sora-sand">Кресло Sora Sand</option>
                   <option value="other">Помогите подобрать</option>
                 </select>
               </div>
@@ -116,11 +120,10 @@
                   class="form-field__control"
                   id="customer-message"
                   name="message"
-                  placeholder="Например: ищу лампу для небольшого рабочего стола">
-                </textarea>
+                  placeholder="Например: ищу лампу для небольшого рабочего стола"></textarea>
               </div>
               <div class="form-field form-field--full">
-                <label class="consent" for="personal-data">
+                <label class="consent">
                   <input id="personal-data" name="consent" type="checkbox" required>
                   <span>
                     Согласен(а) на обработку контактных данных для ответа на заявку.
@@ -130,8 +133,7 @@
               </div>
             </div>
             <div class="form-card__actions">
-              <button class="button" type="submit">Отправить заявку<span aria-hidden="true">→</span></button>
-              <span class="form-card__reply">Ответим в течение рабочего дня</span>
+              <button class="button" type="submit">Проверить заявку<span aria-hidden="true">→</span></button>
             </div>
             <p class="form-card__fineprint">
               Это учебный макет: браузер проверит заполнение полей, но данные не
@@ -167,8 +169,7 @@
                 src="images/logo-ribbon.svg"
                 alt=""
                 width="36"
-                height="40"
-                aria-hidden="true">
+                height="40">
               <span class="site-header__wordmark">иния</span>
             </a>
             <p class="site-footer__description">

@@ -2,12 +2,14 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta
       name="description"
       content="Лампа Luma - настольный свет с поворотным плафоном. Описание, материалы и сравнение моделей коллекции ЛИНИЯ.">
     <title>Лампа Luma - карточка товара | ЛИНИЯ</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="images/logo-ribbon.svg">
     <script src="js/main.js" defer></script>
   </head>
   <body>
@@ -21,24 +23,25 @@
             src="images/logo-ribbon.svg"
             alt=""
             width="36"
-            height="40"
-            aria-hidden="true">
+            height="40">
           <span class="site-header__wordmark">иния</span>
         </a>
-        <nav class="site-nav" aria-label="Основная навигация">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>
+          <span aria-hidden="true">☰</span> Меню
+        </button>
+        <nav class="site-nav" id="navigation" aria-label="Основная навигация">
           <ul class="site-nav__list">
             <li><a class="site-nav__link" href="index.html">Главная</a></li>
             <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-            <li><a class="site-nav__link" href="product.html" aria-current="page">Luma</a></li>
+            <li><a class="site-nav__link" href="product.html" aria-current="page">Лампа Luma</a></li>
             <li><a class="site-nav__link" href="order.html">Заявка</a></li>
             <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
           </ul>
         </nav>
-        <a class="button button--small site-header__cta" href="order.html">Подобрать предмет</a>
       </div>
     </header>
 
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
 
       <section class="container page-intro" aria-label="Путь по сайту">
         <nav class="breadcrumbs" aria-label="Хлебные крошки">
@@ -52,19 +55,20 @@
 
       <section class="container product-detail" id="product-details" aria-labelledby="product-title">
         <div class="product-detail__visual">
-          <img
-            class="product-detail__image"
-            src="images/luma-lamp.jpg"
-            alt="Настольная лампа на рабочем столе рядом с ноутбуком"
-            width="1200"
-            height="1000">
+          <picture>
+            <source type="image/webp"
+              srcset="images/luma-lamp-420.webp 420w, images/luma-lamp-840.webp 840w, images/luma-lamp-1200.webp 1200w"
+              sizes="(min-width: 1208px) 605px, (min-width: 900px) 50vw, 94vw">
+            <img class="product-detail__image" src="images/luma-lamp.jpg"
+              alt="Настольная лампа на рабочем столе рядом с ноутбуком" width="1200" height="1000">
+          </picture>
           <span class="product-detail__stamp">дизайн<br>для жизни</span>
         </div>
         <div class="product-detail__copy">
           <p class="eyebrow">Свет · коллекция «Тихий ритм»</p>
           <h1 id="product-title">Лампа Luma</h1>
           <div class="product-detail__rating">
-            <span class="product-detail__stars" aria-label="5 из 5 звёзд">★★★★★</span>
+            <span class="product-detail__stars" aria-hidden="true">★★★★★</span>
             <span>4,9 · 28 отзывов</span>
           </div>
           <p class="lead">
@@ -73,8 +77,8 @@
           </p>
           <p class="product-detail__price">12 900 ₽<small>в наличии</small></p>
           <div class="product-detail__actions">
-            <a class="button" href="order.html">Оставить заявку</a>
-            <a class="button button--quiet" href="order.html">Задать вопрос</a>
+            <a class="button" href="order.html?item=luma">Оставить заявку</a>
+            <a class="button button--quiet" href="contacts.html#feedback">Задать вопрос</a>
           </div>
           <div class="product-detail__meta">
             <div><strong>Материалы</strong>Сталь, алюминий, матовая эмаль</div>
@@ -110,33 +114,33 @@
               <tbody>
                 <tr>
                   <th scope="row">Высота</th>
-                  <td>48 см</td>
-                  <td>48 см</td>
-                  <td>32 см</td>
+                  <td data-model="Luma">48 см</td>
+                  <td data-model="Luma Graphite">48 см</td>
+                  <td data-model="Luma Mini">32 см</td>
                 </tr>
                 <tr>
                   <th scope="row">Материал</th>
-                  <td>Сталь, алюминий</td>
-                  <td>Сталь, алюминий</td>
-                  <td>Алюминий</td>
+                  <td data-model="Luma">Сталь, алюминий</td>
+                  <td data-model="Luma Graphite">Сталь, алюминий</td>
+                  <td data-model="Luma Mini">Алюминий</td>
                 </tr>
                 <tr>
                   <th scope="row">Цвет</th>
-                  <td>Песочный</td>
-                  <td>Графит</td>
-                  <td>Песочный</td>
+                  <td data-model="Luma">Песочный</td>
+                  <td data-model="Luma Graphite">Графит</td>
+                  <td data-model="Luma Mini">Песочный</td>
                 </tr>
                 <tr>
                   <th scope="row">Мощность</th>
-                  <td>До 8 Вт</td>
-                  <td>До 8 Вт</td>
-                  <td>До 6 Вт</td>
+                  <td data-model="Luma">До 8 Вт</td>
+                  <td data-model="Luma Graphite">До 8 Вт</td>
+                  <td data-model="Luma Mini">До 6 Вт</td>
                 </tr>
                 <tr>
                   <th scope="row">Цена</th>
-                  <td>12 900 ₽</td>
-                  <td>13 400 ₽</td>
-                  <td>9 800 ₽</td>
+                  <td data-model="Luma">12 900 ₽</td>
+                  <td data-model="Luma Graphite">13 400 ₽</td>
+                  <td data-model="Luma Mini">9 800 ₽</td>
                 </tr>
               </tbody>
             </table>
@@ -187,8 +191,7 @@
                 src="images/logo-ribbon.svg"
                 alt=""
                 width="36"
-                height="40"
-                aria-hidden="true">
+                height="40">
               <span class="site-header__wordmark">иния</span>
             </a>
             <p class="site-footer__description">

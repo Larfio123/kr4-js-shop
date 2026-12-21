@@ -2,12 +2,14 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta
       name="description"
       content="Свяжитесь с командой ЛИНИЯ: напишите, позвоните или оставьте заявку на подбор предмета для дома.">
     <title>Контакты - ЛИНИЯ</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="images/logo-ribbon.svg">
     <script src="js/main.js" defer></script>
   </head>
   <body>
@@ -21,24 +23,25 @@
             src="images/logo-ribbon.svg"
             alt=""
             width="36"
-            height="40"
-            aria-hidden="true">
+            height="40">
           <span class="site-header__wordmark">иния</span>
         </a>
-        <nav class="site-nav" aria-label="Основная навигация">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>
+          <span aria-hidden="true">☰</span> Меню
+        </button>
+        <nav class="site-nav" id="navigation" aria-label="Основная навигация">
           <ul class="site-nav__list">
             <li><a class="site-nav__link" href="index.html">Главная</a></li>
             <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-            <li><a class="site-nav__link" href="product.html">Luma</a></li>
+            <li><a class="site-nav__link" href="product.html">Лампа Luma</a></li>
             <li><a class="site-nav__link" href="order.html">Заявка</a></li>
             <li><a class="site-nav__link" href="contacts.html" aria-current="page">Контакты</a></li>
           </ul>
         </nav>
-        <a class="button button--small site-header__cta" href="order.html">Оставить заявку</a>
       </div>
     </header>
 
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
 
       <section class="container page-intro" aria-labelledby="page-title">
         <nav class="breadcrumbs" aria-label="Хлебные крошки">
@@ -47,7 +50,7 @@
           <span aria-current="page">Контакты</span>
         </nav>
         <p class="eyebrow">Мы на связи</p>
-        <h1 id="page-title">Расскажите, что ищете</h1>
+        <h1 id="page-title">Контакты</h1>
         <p>Ответим на вопросы о предметах, поможем сравнить варианты и сориентируем по срокам.</p>
       </section>
 
@@ -71,7 +74,7 @@
               <span class="contact-card__icon" aria-hidden="true">↗</span>
               <h3>Телефон</h3>
               <p>Пн-Пт, с 10:00 до 19:00 по Москве.</p>
-              <a href="tel:+74955550124">+7 (495) 555-01-24</a>
+              <a href="tel:+74955550124">+7&nbsp;(495)&nbsp;555&#8209;01&#8209;24</a>
             </article>
             <article class="contact-card">
               <span class="contact-card__icon" aria-hidden="true">⌂</span>
@@ -102,15 +105,30 @@
         </div>
       </section>
 
-      <section class="section section--compact" aria-labelledby="contact-form-title">
-        <div class="container">
-          <p class="eyebrow">Следующий шаг</p>
-          <h2 id="contact-form-title">Расскажите, что ищете</h2>
-          <p class="lead">
-            Необязательно знать название предмета. Опишите комнату и задачу - этого
-            достаточно, чтобы начать подбор.
-          </p>
-          <a class="button" href="order.html">Заполнить форму заявки</a>
+      <section class="section section--compact" id="feedback" aria-labelledby="contact-form-title">
+        <div class="container form-card">
+          <h2 id="contact-form-title">Задать вопрос</h2>
+          <p>Поля обязательны. Учебная форма только проверяет ввод. Используйте вымышленные данные.</p>
+          <form data-demo-form>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="sender">Имя</label>
+                <input class="form-field__control" id="sender" name="name" autocomplete="name" type="text" required>
+              </div>
+              <div class="form-field">
+                <label for="reply">Электронная почта</label>
+                <input class="form-field__control" id="reply" name="email" autocomplete="email" type="email" required>
+              </div>
+              <div class="form-field form-field--full">
+                <label for="question">Ваш вопрос</label>
+                <textarea class="form-field__control" id="question" name="question" required></textarea>
+              </div>
+            </div>
+            <div class="form-card__actions">
+              <button type="submit" class="button">Проверить сообщение</button>
+            </div>
+            <p id="form-status" role="status"></p>
+          </form>
         </div>
       </section>
     </main>
@@ -125,8 +143,7 @@
                 src="images/logo-ribbon.svg"
                 alt=""
                 width="36"
-                height="40"
-                aria-hidden="true">
+                height="40">
               <span class="site-header__wordmark">иния</span>
             </a>
             <p class="site-footer__description">
@@ -148,7 +165,7 @@
             <ul class="site-footer__links">
               <li><a href="#ways">Способы связи</a></li>
               <li><a href="#hours">График</a></li>
-              <li><a href="#contact-form-title">Заявка</a></li>
+              <li><a href="#feedback">Задать вопрос</a></li>
             </ul>
           </div>
         </div>

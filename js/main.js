@@ -20,6 +20,9 @@ document.querySelectorAll("dialog").forEach((dialog) => {
 
 // Форма только показывает результат проверки и ничего не отправляет.
 document.querySelectorAll("[data-demo-form]").forEach((form) => {
+  form.addEventListener("input", () => {
+    form.querySelector("[role=status]").textContent = "";
+  });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const status = document.getElementById("form-status");
@@ -88,4 +91,40 @@ if (catalogFilters.length) {
       });
     });
   });
+}
+
+// Мобильное меню. Без JavaScript ссылки остаются видимыми.
+const menuButton = document.querySelector(".menu-toggle");
+const menu = document.getElementById("navigation");
+menuButton.hidden = false;
+
+function setMenuOpen(open) {
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.querySelector("span").textContent = open ? "×" : "☰";
+}
+
+menuButton.addEventListener("click", () => {
+  setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+    setMenuOpen(false);
+    menuButton.focus();
+  }
+});
+
+document.addEventListener("click", (event) => {
+  if (!menuButton.contains(event.target) && !menu.contains(event.target)) {
+    setMenuOpen(false);
+  }
+});
+
+window.matchMedia("(min-width: 768px)").addEventListener("change", () => setMenuOpen(false));
+
+// Передаём выбор из карточки каталога в список формы.
+const topic = document.getElementById("customer-topic");
+if (topic) {
+  const item = new URLSearchParams(location.search).get("item");
+  if (item) topic.value = item;
 }

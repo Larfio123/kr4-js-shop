@@ -1,4 +1,4 @@
-# ЛИНИЯ — предметы для дома
+# ЛИНИЯ - предметы для дома
 
 ## Контрольная работа №1
 
@@ -15,11 +15,11 @@
 
 ## Страницы
 
-- `index.html` — главная: вступительный блок, преимущества, популярные предметы и внутренние якоря.
-- `catalog.html` — каталог из шести предметов, разделённый на категории «Свет», «Отдых» и «Детали».
-- `product.html` — карточка настольной лампы Luma, таблица характеристик и ответы на частые вопросы.
-- `order.html` — форма подбора предмета с именем, e-mail, телефоном, темой, комментарием и согласием.
-- `contacts.html` — контакты демонстрационного магазина и график связи.
+- `index.html` - главная: вступительный блок, преимущества, популярные предметы и внутренние якоря.
+- `catalog.html` - каталог из шести предметов, разделённый на категории «Свет», «Отдых» и «Детали».
+- `product.html` - карточка настольной лампы Luma, таблица характеристик и ответы на частые вопросы.
+- `order.html` - форма подбора предмета с именем, e-mail, телефоном, темой, комментарием и согласием.
+- `contacts.html` - контакты демонстрационного магазина и график связи.
 
 ## Структура проекта
 
@@ -54,20 +54,20 @@ kr1-html-css-shop/
 - JavaScript: фильтр каталога, открытие и закрытие модального окна и понятное сообщение у демонстрационной формы.
 - Изображения: фотографии товаров и SVG-графика хранятся в проекте локально; для просмотра страниц не нужно подключение к фотосервису.
 
-CSS-классы используют БЭМ-подобные имена: `product-card` — блок, `product-card__title` — его элемент, `button--quiet` — модификатор кнопки.
+CSS-классы используют БЭМ-подобные имена: `product-card` - блок, `product-card__title` - его элемент, `button--quiet` - модификатор кнопки.
 
 ## Фотографии
 
 Фотографии скачаны в проект и используются как иллюстрации демонстрационного ассортимента. Все источники опубликованы на Unsplash и доступны по Unsplash License.
 
-Иллюстрация `hero-still-life.svg` на главной странице — декоративный рисунок лампы в первом экране. Это не фотография товара; реальные фотографии стоят в карточках каталога.
+Иллюстрация `hero-still-life.svg` на главной странице - декоративный рисунок лампы в первом экране. Это не фотография товара; реальные фотографии стоят в карточках каталога.
 
-- Лампа Luma — [Christian Mackie](https://unsplash.com/photos/table-lamp-on-desk-inside-room-lDlU1zbjGQA).
-- Лампа Luma Graphite — [Christopher Jolly](https://unsplash.com/photos/black-table-lamp-on-nightstand-GqbU78bdJFM).
-- Кресло Sora — [Fujiphilm](https://unsplash.com/photos/a-green-armchair-sits-in-a-colorful-room-with-artwork-jEUnzt9DvgM).
-- Кресло Sora Sand — [Costa Live](https://unsplash.com/photos/modern-living-room-with-beige-chairs-and-coffee-table-nTs44XIyz7s).
-- Кружка Mori — [Krisztina Papp](https://unsplash.com/photos/red-ceramic-mug-6_GOv1_h7ac).
-- Органайзер Nook — [Zoshua Colah](https://unsplash.com/photos/a-bamboo-pencil-holder-with-pens-and-markers-2vrbec8atp0).
+- Лампа Luma - [Christian Mackie](https://unsplash.com/photos/table-lamp-on-desk-inside-room-lDlU1zbjGQA).
+- Лампа Luma Graphite - [Christopher Jolly](https://unsplash.com/photos/black-table-lamp-on-nightstand-GqbU78bdJFM).
+- Кресло Sora - [Fujiphilm](https://unsplash.com/photos/a-green-armchair-sits-in-a-colorful-room-with-artwork-jEUnzt9DvgM).
+- Кресло Sora Sand - [Costa Live](https://unsplash.com/photos/modern-living-room-with-beige-chairs-and-coffee-table-nTs44XIyz7s).
+- Кружка Mori - [Krisztina Papp](https://unsplash.com/photos/red-ceramic-mug-6_GOv1_h7ac).
+- Органайзер Nook - [Zoshua Colah](https://unsplash.com/photos/a-bamboo-pencil-holder-with-pens-and-markers-2vrbec8atp0).
 
 ## Самостоятельные доработки проекта
 
@@ -89,7 +89,7 @@ CSS-классы используют БЭМ-подобные имена: `produ
 
 Для этого проекта не нужны Node.js, npm, фреймворки или серверная часть.
 
-## Коротко о решениях — для защиты
+## Коротко о решениях - для защиты
 
 - **Почему пять HTML-страниц?** У главной, каталога, товара, формы и контактов разное назначение; отдельные страницы проще читать и связывать общей навигацией.
 - **Зачем семантические теги?** Они обозначают смысл частей документа для браузера, вспомогательных технологий и разработчика. На каждой странице один `main` с главным содержимым.
@@ -98,6 +98,6 @@ CSS-классы используют БЭМ-подобные имена: `produ
 - **Где используются Flexbox и Grid?** Flexbox выравнивает элементы в навигации и строках действий; Grid раскладывает карточки и колонки сложных блоков.
 - **Что показывает таблица?** Она сравнивает высоту, материал, цвет, мощность и цену трёх вариантов лампы; заголовки строк и колонок размечены через `th`.
 - **Как устроена форма?** У каждого поля есть связанный `label`, `id`/`for` и `name`; используются `required`, `type="email"` и обязательное согласие. В макете данные никуда не уходят.
-- **Что такое БЭМ в проекте?** Имя `product-card` обозначает блок, `product-card__title` — его элемент, а `button--quiet` — модификатор кнопки.
+- **Что такое БЭМ в проекте?** Имя `product-card` обозначает блок, `product-card__title` - его элемент, а `button--quiet` - модификатор кнопки.
 - **Что делает модальное окно?** Элемент `dialog` открывается и закрывается коротким скриптом; нативное окно можно закрыть клавишей Escape.
 

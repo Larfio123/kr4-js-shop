@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Выбранные предметы, количество и сумма заявки.">
+    <title>Корзина - ЛИНИЯ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="images/logo-ribbon.svg">
+    <script src="js/data.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="site-header__brand" href="index.html" aria-label="ЛИНИЯ, на главную">
+          <img class="site-header__ribbon" src="images/logo-ribbon.svg" alt="" width="36" height="40">
+          <span class="site-header__wordmark">ЛИНИЯ</span>
+        </a>
+        <a class="cart-link" href="cart.html" aria-current="page">
+          Корзина
+          <span id="cart-count">0</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>
+          <span aria-hidden="true">☰</span>
+          Меню
+        </button>
+        <nav class="site-nav" id="navigation" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="index.html">Главная</a></li>
+            <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+            <li><a class="site-nav__link" href="order.html">Заявка</a></li>
+            <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <div id="notice" role="status"></div>
+    <noscript>Для каталога и корзины включите JavaScript в браузере.</noscript>
+
+    <main id="main-content" tabindex="-1" class="container shop">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        /
+        <span aria-current="page">Корзина</span>
+      </nav>
+      <h1>Корзина</h1>
+      <div class="form-layout">
+        <div id="cart-items"></div>
+        <aside id="summary" class="form-aside" aria-labelledby="total-title">
+          <h2 id="total-title">Ваш заказ</h2>
+          <p id="units"></p>
+          <p id="subtotal"></p>
+          <p id="discount"></p>
+          <p class="grand-total" id="total" role="status"></p>
+          <a id="checkout" class="button" href="order.html?item=cart">Оформить заявку</a>
+          <p>При сумме от 30 000 ₽ скидка 10% применяется автоматически.</p>
+          <a href="catalog.html" class="text-link">Продолжить покупки</a>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__main">
+          <div>
+            <a class="site-footer__brand" href="index.html" aria-label="ЛИНИЯ, на главную">
+              <img class="site-header__ribbon" src="images/logo-ribbon.svg" alt="" width="36" height="40">
+              <span class="site-header__wordmark">ЛИНИЯ</span>
+            </a>
+            <p class="site-footer__description">
+              Предметы для спокойного дома. Небольшой учебный проект о форме, пользе и внимании к деталям.
+            </p>
+          </div>
+          <div>
+            <h2>Разделы</h2>
+            <ul class="site-footer__links">
+              <li><a href="catalog.html">Каталог</a></li>
+              <li><a href="cart.html">Корзина</a></li>
+              <li><a href="order.html">Заявка</a></li>
+              <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>На этой странице</h2>
+            <ul class="site-footer__links">
+              <li><a href="#main-content">В начало страницы</a></li>
+              <li><a href="#summary">Итого</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <p>© 2026 ЛИНИЯ · Учебный проект</p>
+          <p>Заявки и оплата демонстрационные</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

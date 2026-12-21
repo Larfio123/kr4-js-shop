@@ -3,13 +3,15 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta
-      name="description"
-      content="Каталог ЛИНИЯ: свет, предметы для отдыха и детали для дома с продуманным дизайном.">
-    <title>Каталог предметов - ЛИНИЯ</title>
+    <meta name="description" content="Поиск мебели, света и декора по названию, категории и цене.">
+    <title>Каталог - ЛИНИЯ</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="icon" href="images/logo-ribbon.svg">
+    <script src="js/data.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
   <body>
@@ -18,240 +20,82 @@
     <header class="site-header">
       <div class="container site-header__inner">
         <a class="site-header__brand" href="index.html" aria-label="ЛИНИЯ, на главную">
-          <img
-            class="site-header__ribbon"
-            src="images/logo-ribbon.svg"
-            alt=""
-            width="36"
-            height="40">
+          <img class="site-header__ribbon" src="images/logo-ribbon.svg" alt="" width="36" height="40">
           <span class="site-header__wordmark">ЛИНИЯ</span>
         </a>
+        <a class="cart-link" href="cart.html">
+          Корзина
+          <span id="cart-count">0</span>
+        </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>
-          <span aria-hidden="true">☰</span> Меню
+          <span aria-hidden="true">☰</span>
+          Меню
         </button>
         <nav class="site-nav" id="navigation" aria-label="Основная навигация">
           <ul class="site-nav__list">
             <li><a class="site-nav__link" href="index.html">Главная</a></li>
             <li><a class="site-nav__link" href="catalog.html" aria-current="page">Каталог</a></li>
-            <li><a class="site-nav__link" href="product.html">Лампа Luma</a></li>
             <li><a class="site-nav__link" href="order.html">Заявка</a></li>
             <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
           </ul>
         </nav>
       </div>
     </header>
+    <div id="notice" role="status"></div>
+    <noscript>Для каталога и корзины включите JavaScript в браузере.</noscript>
 
-    <main id="main-content" tabindex="-1">
-
-      <section class="container page-intro" aria-labelledby="page-title">
-        <nav class="breadcrumbs" aria-label="Хлебные крошки">
-          <a href="index.html">Главная</a>
-          <span class="breadcrumbs__separator" aria-hidden="true">/</span>
-          <span aria-current="page">Каталог</span>
-        </nav>
-        <p class="eyebrow">Коллекция «Тихий ритм»</p>
-        <h1 id="page-title">Каталог</h1>
-
-      </section>
-      <div class="container catalog-layout">
-        <aside class="catalog-aside" aria-labelledby="category-title">
-          <h2 id="category-title">Категории</h2>
-          <p data-result-count aria-live="polite">Показано 6 товаров</p>
-          <ul class="catalog-aside__links">
-            <li><a href="#light">Свет</a></li>
-            <li><a href="#rest">Отдых</a></li>
-            <li><a href="#details">Детали</a></li>
-          </ul>
-          <div class="catalog-aside__filters" role="group" aria-labelledby="filter-title">
-            <h3 id="filter-title">Фильтр по наличию</h3>
-            <ul class="catalog-aside__filter-list">
-              <li>
-                <button
-                  class="catalog-filter catalog-filter--active"
-                  type="button"
-                  data-catalog-filter="all"
-                  aria-pressed="true">
-                  Все товары
-                </button>
-              </li>
-              <li>
-                <button
-                  class="catalog-filter"
-                  type="button"
-                  data-catalog-filter="in-stock"
-                  aria-pressed="false">
-                  В наличии
-                </button>
-              </li>
-              <li>
-                <button
-                  class="catalog-filter"
-                  type="button"
-                  data-catalog-filter="made-to-order"
-                  aria-pressed="false">
-                  Под заказ
-                </button>
-              </li>
-            </ul>
-            <p class="catalog-aside__note">Выберите статус, чтобы увидеть подходящие товары.</p>
-          </div>
-        </aside>
-        <div class="catalog-main">
-          <section class="catalog-category" id="light" aria-labelledby="light-title">
-            <div class="catalog-category__heading">
-              <h2 id="light-title">Свет</h2>
-              <span data-category-count>2 товара</span>
-            </div>
-            <div class="catalog-grid">
-              <article class="product-card" data-product-availability="in-stock">
-                <div class="product-card__media">
-                  <span class="product-card__badge">Хит</span>
-                  <picture>
-                    <source type="image/webp"
-                      srcset="images/luma-lamp-420.webp 420w, images/luma-lamp-840.webp 840w, images/luma-lamp-1200.webp 1200w"
-                      sizes="(min-width: 1208px) 454px, (min-width: 960px) calc(50vw - 152px), (min-width: 640px) calc(50vw - 32px), 92vw">
-                    <img class="product-card__image" src="images/luma-lamp.jpg"
-                      alt="Настольная лампа на рабочем столе рядом с ноутбуком" width="1200" height="1000" loading="lazy">
-                  </picture>
-                </div>
-                <div class="product-card__body">
-                  <p class="product-card__category">Настольный свет</p>
-                  <h3 class="product-card__title">Лампа Luma</h3>
-                  <p class="product-card__description">Поворотный плафон и тёплый свет для рабочего места.</p>
-                  <div class="product-card__footer">
-                    <span class="product-card__price">12 900 ₽<small>В наличии</small></span>
-                    <a class="button button--small product-card__button" href="product.html" aria-label="Подробнее о лампе Luma">Подробнее</a>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" data-product-availability="made-to-order">
-                <div class="product-card__media">
-                  <span class="product-card__badge">Новинка</span>
-                  <picture>
-                    <source type="image/webp"
-                      srcset="images/luma-graphite-420.webp 420w, images/luma-graphite-840.webp 840w, images/luma-graphite-1200.webp 1200w"
-                      sizes="(min-width: 1208px) 454px, (min-width: 960px) calc(50vw - 152px), (min-width: 640px) calc(50vw - 32px), 92vw">
-                    <img class="product-card__image" src="images/luma-graphite.jpg"
-                      alt="Чёрная настольная лампа на прикроватной тумбе" width="1200" height="1000" loading="lazy">
-                  </picture>
-                </div>
-                <div class="product-card__body">
-                  <p class="product-card__category">Настольный свет</p>
-                  <h3 class="product-card__title">Luma Graphite</h3>
-                  <p class="product-card__description">Та же удобная форма в глубоком графитовом цвете.</p>
-                  <div class="product-card__footer">
-                    <span class="product-card__price">13 400 ₽<small>Под заказ</small></span>
-                    <a class="button button--quiet button--small product-card__button" href="order.html?item=luma-graphite" aria-label="К заявке, товар: Luma Graphite">К заявке</a>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </section>
-          <section class="catalog-category" id="rest" aria-labelledby="rest-title">
-            <div class="catalog-category__heading">
-              <h2 id="rest-title">Отдых</h2>
-              <span data-category-count>2 товара</span>
-            </div>
-            <div class="catalog-grid">
-              <article class="product-card" data-product-availability="made-to-order">
-                <div class="product-card__media">
-                  <span class="product-card__badge">Новинка</span>
-                  <picture>
-                    <source type="image/webp"
-                      srcset="images/sora-chair-420.webp 420w, images/sora-chair-840.webp 840w, images/sora-chair-1200.webp 1200w"
-                      sizes="(min-width: 1208px) 454px, (min-width: 960px) calc(50vw - 152px), (min-width: 640px) calc(50vw - 32px), 92vw">
-                    <img class="product-card__image" src="images/sora-chair.jpg"
-                      alt="Зелёное кресло в комнате с яркими акцентами" width="1200" height="1000" loading="lazy">
-                  </picture>
-                </div>
-                <div class="product-card__body">
-                  <p class="product-card__category">Мягкая мебель</p>
-                  <h3 class="product-card__title">Кресло Sora</h3>
-                  <p class="product-card__description">Удобная посадка и лаконичная форма для уголка отдыха.</p>
-                  <div class="product-card__footer">
-                    <span class="product-card__price">38 400 ₽<small>Под заказ</small></span>
-                    <a class="button button--quiet button--small product-card__button" href="order.html?item=sora" aria-label="К заявке, товар: Кресло Sora">К заявке</a>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" data-product-availability="made-to-order">
-                <div class="product-card__media">
-                  <picture>
-                    <source type="image/webp"
-                      srcset="images/sora-sand-420.webp 420w, images/sora-sand-840.webp 840w, images/sora-sand-1200.webp 1200w"
-                      sizes="(min-width: 1208px) 454px, (min-width: 960px) calc(50vw - 152px), (min-width: 640px) calc(50vw - 32px), 92vw">
-                    <img class="product-card__image" src="images/sora-sand.jpg"
-                      alt="Светлое кресло и диван в современной гостиной" width="1200" height="1000" loading="lazy">
-                  </picture>
-                </div>
-                <div class="product-card__body">
-                  <p class="product-card__category">Мягкая мебель</p>
-                  <h3 class="product-card__title">Sora Sand</h3>
-                  <p class="product-card__description">Тёплая обивка, которая сочетается с натуральным деревом.</p>
-                  <div class="product-card__footer">
-                    <span class="product-card__price">39 100 ₽<small>Под заказ</small></span>
-                    <a class="button button--quiet button--small product-card__button" href="order.html?item=sora-sand" aria-label="К заявке, товар: Sora Sand">К заявке</a>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </section>
-          <section class="catalog-category" id="details" aria-labelledby="details-title">
-            <div class="catalog-category__heading">
-              <h2 id="details-title">Детали</h2>
-              <span data-category-count>2 товара</span>
-            </div>
-            <div class="catalog-grid">
-              <article class="product-card" data-product-availability="in-stock">
-                <div class="product-card__media">
-                  <span class="product-card__badge">Ручная работа</span>
-                  <picture>
-                    <source type="image/webp"
-                      srcset="images/mori-mug-420.webp 420w, images/mori-mug-840.webp 840w, images/mori-mug-1200.webp 1200w"
-                      sizes="(min-width: 1208px) 454px, (min-width: 960px) calc(50vw - 152px), (min-width: 640px) calc(50vw - 32px), 92vw">
-                    <img class="product-card__image" src="images/mori-mug.jpg"
-                      alt="Терракотовая керамическая кружка на деревянном столе" width="1200" height="1000" loading="lazy">
-                  </picture>
-                </div>
-                <div class="product-card__body">
-                  <p class="product-card__category">Керамика</p>
-                  <h3 class="product-card__title">Кружка Mori</h3>
-                  <p class="product-card__description">Небольшая серия кружек с мягкой матовой глазурью.</p>
-                  <div class="product-card__footer">
-                    <span class="product-card__price">2 100 ₽<small>В наличии</small></span>
-                    <a class="button button--quiet button--small product-card__button" href="order.html?item=mori" aria-label="К заявке, товар: Кружка Mori">К заявке</a>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" data-product-availability="in-stock">
-                <div class="product-card__media">
-                  <picture>
-                    <source type="image/webp"
-                      srcset="images/nook-organizer-420.webp 420w, images/nook-organizer-840.webp 840w, images/nook-organizer-1200.webp 1200w"
-                      sizes="(min-width: 1208px) 454px, (min-width: 960px) calc(50vw - 152px), (min-width: 640px) calc(50vw - 32px), 92vw">
-                    <img class="product-card__image" src="images/nook-organizer.jpg"
-                      alt="Бамбуковая подставка для ручек и маркеров на столе" width="1200" height="1000" loading="lazy">
-                  </picture>
-                </div>
-                <div class="product-card__body">
-                  <p class="product-card__category">Хранение</p>
-                  <h3 class="product-card__title">Органайзер Nook</h3>
-                  <p class="product-card__description">Помогает собрать мелочи на столе в одном месте.</p>
-                  <div class="product-card__footer">
-                    <span class="product-card__price">3 600 ₽<small>В наличии</small></span>
-                    <a class="button button--quiet button--small product-card__button" href="order.html?item=nook" aria-label="К заявке, товар: Органайзер Nook">К заявке</a>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </section>
-          <p class="catalog-note">
-            <strong>Небольшой проект:</strong>
-            товары и цены приведены для учебного каталога. Категории работают как якорные
-            ссылки на разделы страницы, а фильтр показывает товары по выбранному статусу.
-          </p>
+    <main id="main-content" tabindex="-1" class="container shop">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        /
+        <span aria-current="page">Каталог</span>
+      </nav>
+      <h1>Каталог</h1>
+      <form id="filters" class="filters" role="search" aria-label="Поиск по каталогу">
+        <label>
+          Поиск по названию
+          <input
+            class="form-field__control"
+            type="search"
+            id="search"
+            placeholder="Например, лампа"
+            maxlength="80"
+         >
+        </label>
+        <label>
+          Категория
+          <select class="form-field__control" id="category">
+            <option value="">Все категории</option>
+          </select>
+        </label>
+        <label>
+          Сортировка
+          <select class="form-field__control" id="sort">
+            <option value="">По умолчанию</option>
+            <option value="asc">Сначала дешевле</option>
+            <option value="desc">Сначала дороже</option>
+            <option value="name">По названию</option>
+          </select>
+        </label>
+        <div class="filter-options">
+          <label>
+            <input id="available" type="checkbox">
+            В наличии
+          </label>
+          <label>
+            <input id="saved" type="checkbox">
+            <span>Избранное (<span id="saved-count">0</span>)</span>
+          </label>
+          <button type="submit" class="skip-link">Перейти к результатам</button><button class="plain" type="reset">Сбросить всё</button>
         </div>
-      </div>
+      </form>
+      <p id="found" role="status" tabindex="-1"></p>
+      <div id="items" class="product-grid"></div>
+      <section class="empty" id="empty" hidden>
+        <h2>Ничего не найдено</h2>
+        <p id="empty-tip"></p>
+        <button type="reset" form="filters" class="button">Показать все товары</button>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -259,24 +103,18 @@
         <div class="site-footer__main">
           <div>
             <a class="site-footer__brand" href="index.html" aria-label="ЛИНИЯ, на главную">
-              <img
-                class="site-header__ribbon"
-                src="images/logo-ribbon.svg"
-                alt=""
-                width="36"
-                height="40">
+              <img class="site-header__ribbon" src="images/logo-ribbon.svg" alt="" width="36" height="40">
               <span class="site-header__wordmark">ЛИНИЯ</span>
             </a>
             <p class="site-footer__description">
-              Предметы для спокойного дома. Небольшой учебный проект о форме, пользе и
-              внимании к деталям.
+              Предметы для спокойного дома. Небольшой учебный проект о форме, пользе и внимании к деталям.
             </p>
           </div>
           <div>
             <h2>Разделы</h2>
             <ul class="site-footer__links">
               <li><a href="catalog.html">Каталог</a></li>
-              <li><a href="product.html">Лампа Luma</a></li>
+              <li><a href="cart.html">Корзина</a></li>
               <li><a href="order.html">Заявка</a></li>
               <li><a href="contacts.html">Контакты</a></li>
             </ul>
@@ -284,15 +122,14 @@
           <div>
             <h2>На этой странице</h2>
             <ul class="site-footer__links">
-              <li><a href="#light">Свет</a></li>
-              <li><a href="#rest">Отдых</a></li>
-              <li><a href="#details">Детали</a></li>
+              <li><a href="#main-content">В начало страницы</a></li>
+              <li><a href="#filters">Фильтры</a></li>
             </ul>
           </div>
         </div>
         <div class="site-footer__bottom">
           <p>© 2026 ЛИНИЯ · Учебный проект</p>
-          <p>Каталог представлен в ознакомительных целях</p>
+          <p>Заявки и оплата демонстрационные</p>
         </div>
       </div>
     </footer>

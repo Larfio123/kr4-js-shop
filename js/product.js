@@ -1,0 +1,23 @@
+"use strict";
+
+const productId = new URLSearchParams(location.search).get("id");
+const product = findProduct(productId) || products[0];
+
+document.title = product.title + " - ЛИНИЯ";
+document.querySelector("#crumb").textContent = product.title;
+document.querySelector("#product-title").textContent = product.title;
+document.querySelector("#detail-category").textContent = product.category;
+document.querySelector("#description").textContent = product.description;
+document.querySelector("#price").textContent = money(product.price) + " · " + availability(product);
+document.querySelector("#material").textContent = product.material;
+document.querySelector("#size").textContent = product.size;
+document.querySelector("#direct").href = "order.html?item=" + product.id;
+document.querySelector("#add").addEventListener("click", () => addToCart(product.id));
+document.querySelector("#comparison").hidden = product.category !== "Свет";
+
+const image = document.querySelector("#detail-image");
+const path = "images/" + product.image;
+image.srcset = path + "-420.webp 420w, " + path + "-840.webp 840w, " + path + "-1200.webp 1200w";
+image.sizes = "(min-width:1208px) 605px, (min-width:900px) 50vw, 94vw";
+image.src = path + ".jpg";
+image.alt = product.title;

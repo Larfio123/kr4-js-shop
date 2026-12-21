@@ -5,11 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta
       name="description"
-      content="Свяжитесь с командой ЛИНИЯ: напишите, позвоните или оставьте заявку на подбор предмета для дома.">
+      content="Свяжитесь с командой ЛИНИЯ: напишите, позвоните или оставьте заявку на подбор предмета для дома."
+   >
     <title>Контакты - ЛИНИЯ</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="icon" href="images/logo-ribbon.svg">
+    <script src="js/data.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/validation.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
   <body>
@@ -18,31 +23,31 @@
     <header class="site-header">
       <div class="container site-header__inner">
         <a class="site-header__brand" href="index.html" aria-label="ЛИНИЯ, на главную">
-          <img
-            class="site-header__ribbon"
-            src="images/logo-ribbon.svg"
-            alt=""
-            width="36"
-            height="40">
+          <img class="site-header__ribbon" src="images/logo-ribbon.svg" alt="" width="36" height="40">
           <span class="site-header__wordmark">ЛИНИЯ</span>
         </a>
+        <a class="cart-link" href="cart.html">
+          Корзина
+          <span id="cart-count">0</span>
+        </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>
-          <span aria-hidden="true">☰</span> Меню
+          <span aria-hidden="true">☰</span>
+          Меню
         </button>
         <nav class="site-nav" id="navigation" aria-label="Основная навигация">
           <ul class="site-nav__list">
             <li><a class="site-nav__link" href="index.html">Главная</a></li>
             <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-            <li><a class="site-nav__link" href="product.html">Лампа Luma</a></li>
             <li><a class="site-nav__link" href="order.html">Заявка</a></li>
             <li><a class="site-nav__link" href="contacts.html" aria-current="page">Контакты</a></li>
           </ul>
         </nav>
       </div>
     </header>
+    <div id="notice" role="status"></div>
+    <noscript>Для каталога и корзины включите JavaScript в браузере.</noscript>
 
     <main id="main-content" tabindex="-1">
-
       <section class="container page-intro" aria-labelledby="page-title">
         <nav class="breadcrumbs" aria-label="Хлебные крошки">
           <a href="index.html">Главная</a>
@@ -92,15 +97,26 @@
             <p class="eyebrow">Когда мы отвечаем</p>
             <h2 id="hours-title">График связи</h2>
             <p class="muted">
-              Если вы напишете вечером или в выходной, мы вернёмся к сообщению в ближайший
-              рабочий день.
+              Если вы напишете вечером или в выходной, мы вернёмся к сообщению в ближайший рабочий день.
             </p>
           </div>
           <ul class="hours-panel__list">
-            <li><span>Понедельник - пятница</span><strong>10:00 - 19:00</strong></li>
-            <li><span>Суббота</span><strong>11:00 - 16:00</strong></li>
-            <li><span>Воскресенье</span><strong>Выходной</strong></li>
-            <li><span>Часовой пояс</span><strong>Москва, UTC+3</strong></li>
+            <li>
+              <span>Понедельник - пятница</span>
+              <strong>10:00 - 19:00</strong>
+            </li>
+            <li>
+              <span>Суббота</span>
+              <strong>11:00 - 16:00</strong>
+            </li>
+            <li>
+              <span>Воскресенье</span>
+              <strong>Выходной</strong>
+            </li>
+            <li>
+              <span>Часовой пояс</span>
+              <strong>Москва, UTC+3</strong>
+            </li>
           </ul>
         </div>
       </section>
@@ -113,11 +129,25 @@
             <div class="form-grid">
               <div class="form-field">
                 <label for="sender">Имя</label>
-                <input class="form-field__control" id="sender" name="name" autocomplete="name" type="text" required>
+                <input
+                  class="form-field__control"
+                  id="sender"
+                  name="name"
+                  autocomplete="name"
+                  type="text"
+                  required
+               >
               </div>
               <div class="form-field">
                 <label for="reply">Электронная почта</label>
-                <input class="form-field__control" id="reply" name="email" autocomplete="email" type="email" required>
+                <input
+                  class="form-field__control"
+                  id="reply"
+                  name="email"
+                  autocomplete="email"
+                  type="email"
+                  required
+               >
               </div>
               <div class="form-field form-field--full">
                 <label for="question">Ваш вопрос</label>
@@ -125,7 +155,7 @@
               </div>
             </div>
             <div class="form-card__actions">
-              <button type="submit" class="button">Проверить сообщение</button>
+              <button type="submit" class="button">Подготовить сообщение</button>
             </div>
             <p id="form-status" role="status"></p>
           </form>
@@ -138,24 +168,18 @@
         <div class="site-footer__main">
           <div>
             <a class="site-footer__brand" href="index.html" aria-label="ЛИНИЯ, на главную">
-              <img
-                class="site-header__ribbon"
-                src="images/logo-ribbon.svg"
-                alt=""
-                width="36"
-                height="40">
+              <img class="site-header__ribbon" src="images/logo-ribbon.svg" alt="" width="36" height="40">
               <span class="site-header__wordmark">ЛИНИЯ</span>
             </a>
             <p class="site-footer__description">
-              Предметы для спокойного дома. Небольшой учебный проект о форме, пользе и
-              внимании к деталям.
+              Предметы для спокойного дома. Небольшой учебный проект о форме, пользе и внимании к деталям.
             </p>
           </div>
           <div>
             <h2>Разделы</h2>
             <ul class="site-footer__links">
               <li><a href="catalog.html">Каталог</a></li>
-              <li><a href="product.html">Лампа Luma</a></li>
+              <li><a href="cart.html">Корзина</a></li>
               <li><a href="order.html">Заявка</a></li>
               <li><a href="contacts.html">Контакты</a></li>
             </ul>

@@ -74,10 +74,10 @@ if (catalogFilters.length) {
             `${visibleCategoryCount} ${productWord(visibleCategoryCount)}`;
         }
 
-        const categoryLink = document.querySelector(
-          `.catalog-aside__links a[href="#${category.id}"]`
-        );
-        if (categoryLink) categoryLink.closest("li").hidden = visibleCategoryCount === 0;
+        const links = document.querySelectorAll(`a[href="#${category.id}"]`);
+        links.forEach((link) => {
+          link.closest("li").hidden = visibleCategoryCount === 0;
+        });
       });
 
       if (resultCount) {
@@ -126,5 +126,7 @@ window.matchMedia("(min-width: 768px)").addEventListener("change", () => setMenu
 const topic = document.getElementById("customer-topic");
 if (topic) {
   const item = new URLSearchParams(location.search).get("item");
-  if (item) topic.value = item;
+  if (item && Array.from(topic.options).some(option => option.value === item)) {
+    topic.value = item;
+  }
 }

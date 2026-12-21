@@ -24,8 +24,10 @@ body {
   flex-basis: 100%;
 }
 
-.menu-toggle[aria-expanded="false"]:not([hidden]) + .site-nav {
-  display: none;
+@media (max-width: 767px) {
+  .menu-toggle[aria-expanded="false"]:not([hidden]) + .site-nav {
+    display: none;
+  }
 }
 
 .site-nav__list {
@@ -182,9 +184,7 @@ body {
     display: none;
   }
 
-  .site-nav,
-  .menu-toggle[aria-expanded="false"]:not([hidden]) + .site-nav {
-    display: block;
+  .site-nav {
     flex-basis: auto;
   }
 

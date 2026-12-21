@@ -55,7 +55,7 @@ function errorMessage(field) {
     return "Введите имя минимум из двух букв.";
   if (
     field.type === "email" &&
-    (field.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(value))
+    (field.validity.typeMismatch || !validEmail(value))
   )
     return "Укажите почту в формате name@example.ru.";
   if (field.type === "tel" && !/^(\+7|8)\d{10}$/.test(value.replace(/[\s()-]/g, "")))
@@ -115,3 +115,13 @@ form.addEventListener("submit", (event) => {
     statusBox.focus();
   }, 600);
 });
+
+function validEmail(value) {
+  const parts = value.split("@");
+  if (parts.length !== 2 || value.includes("..")) return false;
+  const [user, domain] = parts;
+  if (!user || user.startsWith(".") || user.endsWith(".") || /\s/.test(user)) return false;
+  const labels = domain.split(".");
+  return labels.length >= 2 && labels.at(-1).length >= 2 &&
+    labels.every((label) => /^[\p{L}\d-]+$/u.test(label) && !label.startsWith("-") && !label.endsWith("-"));
+}

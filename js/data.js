@@ -93,7 +93,7 @@ const products = [
 ];
 
 function findProduct(id) {
-  return products.find((product) => product.id === Number(id));
+  return products.find((product) => String(product.id) === String(id));
 }
 
 function money(price) {

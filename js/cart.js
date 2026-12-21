@@ -13,9 +13,10 @@ function loadCart() {
 }
 
 let cart = loadCart();
-function totals() {
-  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = cart.reduce((sum, item) => sum + findProduct(item.id).price * item.quantity, 0);
+
+function totals(items = cart) {
+  const count = items.reduce((sum, item) => sum + item.quantity, 0);
+  const subtotal = items.reduce((sum, item) => sum + findProduct(item.id).price * item.quantity, 0);
   const discount = subtotal >= 30000 ? Math.round(subtotal * 0.1) : 0;
   return { count, subtotal, discount, total: subtotal - discount };
 }

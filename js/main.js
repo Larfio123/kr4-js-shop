@@ -31,18 +31,28 @@ window.matchMedia("(min-width: 768px)").addEventListener("change", () => setMenu
 
 updateCartCount();
 
-// При возврате из кэша браузера сверяем страницу с сохранённым выбором.
-window.addEventListener("pageshow", (event) => {
-  if (event.persisted) {
-    cart = loadCart();
-    updateCartCount();
-    renderCart();
-    if (document.querySelector(".product-grid")) {
-      favorites.clear();
-      for (const id of readList("line4-favorites")) {
-        if (findProduct(id)) favorites.add(id);
-      }
-      updateCatalog();
-    }
+// Обновляем сохранённый выбор после возврата назад или изменений в соседней вкладке.
+function syncShop() {
+  cart = loadCart();
+  updateCartCount();
+  renderCart();
+  if (document.querySelector("#customer-topic")) {
+    syncCartOption();
+    showSummary();
   }
+  if (document.querySelector(".product-grid")) {
+    favorites.clear();
+    const ids = readList("line4-favorites");
+    for (const item of products) {
+      if (ids.includes(item.id)) favorites.add(item.id);
+    }
+    updateCatalog();
+  }
+}
+
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) syncShop();
+});
+window.addEventListener("storage", (event) => {
+  if (!event.key || event.key.startsWith("line4-")) syncShop();
 });

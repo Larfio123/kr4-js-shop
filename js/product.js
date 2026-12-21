@@ -9,6 +9,10 @@ document.querySelector("#product-title").textContent = product.title;
 document.querySelector("#detail-category").textContent = product.category;
 document.querySelector("#description").textContent = product.description;
 document.querySelector("#price").textContent = money(product.price) + " · " + availability(product);
+const bill = totals([{ id: product.id, quantity: 1 }]);
+if (bill.discount) {
+  document.querySelector("#price").append(element("small", "", "Со скидкой 10%: " + money(bill.total)));
+}
 document.querySelector("#material").textContent = product.material;
 document.querySelector("#size").textContent = product.size;
 document.querySelector("#direct").href = "order.html?item=" + product.id;

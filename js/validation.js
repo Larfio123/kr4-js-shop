@@ -8,27 +8,38 @@ const fields = [...form.querySelectorAll("input, select, textarea")];
 function showSummary() {
   const box = document.querySelector("#order-summary");
   box.replaceChildren();
-  if (topic.value === "cart") {
-    for (const row of cart) {
-      const product = findProduct(row.id);
-      box.append(element("p", "", product.title + " × " + row.quantity + " · " + availability(product)));
-    }
-    const bill = totals();
-    if (bill.discount) box.append(element("p", "", "Скидка: " + money(bill.discount)));
-    box.append(element("strong", "", "Итого: " + money(bill.total)));
-  } else {
-    const product = findProduct(topic.value);
-    const text = product
-      ? product.title + " · " + availability(product) + " · " + money(product.price)
-      : topic.value === "other"
-        ? "Помощь с подбором предмета"
-        : "Выберите товар или консультацию.";
-    box.append(element("p", "", text));
+
+  const selected = findProduct(topic.value);
+  if (!selected && topic.value !== "cart") {
+    box.textContent =
+      topic.value === "other" ? "Помощь с подбором предмета" : "Выберите товар или консультацию.";
+    return;
+  }
+  // Одна модель и вся корзина проходят одинаковый расчёт.
+  const items = selected ? [{ id: selected.id, quantity: 1 }] : cart;
+  for (const row of items) {
+    const product = findProduct(row.id);
+    box.append(element("p", "", product.title + " × " + row.quantity + " · " + availability(product)));
+  }
+  const bill = totals(items);
+  if (bill.discount) {
+    box.append(element("p", "", "Сумма: " + money(bill.subtotal)));
+    box.append(element("p", "", "Скидка: " + money(bill.discount)));
+  }
+  box.append(element("strong", "", "Итого: " + money(bill.total)));
+}
+
+function syncCartOption() {
+  const option = topic.querySelector('option[value="cart"]');
+  if (cart.length && !option) topic.add(new Option("Все товары в корзине", "cart"), 1);
+  if (!cart.length && option) {
+    if (topic.value === "cart") topic.value = "";
+    option.remove();
   }
 }
 
 if (topic) {
-  if (cart.length) topic.add(new Option("Все товары в корзине", "cart"), 1);
+  syncCartOption();
   for (const product of products) topic.add(new Option(product.title, product.id));
   const item = new URLSearchParams(location.search).get("item");
   if (findProduct(item) || (item === "cart" && cart.length)) topic.value = item;
